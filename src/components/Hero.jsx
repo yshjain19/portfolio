@@ -168,7 +168,7 @@ export default function Hero() {
         {/* Top Header Section */}
         <div className="hero-signature__top-block">
           <h1 className="hero-signature__name">
-            Hi, I'm <span className="hero-signature__name-bold" itemProp="name">YASH JAIN</span> <span className="hero-signature__college-tag" title="Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV)">SVVV</span>
+            Hi, I'm <span className="hero-signature__name-bold" itemProp="name">Yash Jain</span> <span className="hero-signature__college-tag" title="Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV)">SVVV</span>
             <span className="sr-only"> — Official Portfolio &amp; Full-Stack Developer Yash Jain</span>
           </h1>
           <p className="hero-signature__tagline" itemProp="jobTitle">

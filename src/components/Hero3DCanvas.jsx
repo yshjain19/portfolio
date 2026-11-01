@@ -88,6 +88,7 @@ export default function Hero3DCanvas() {
     window.addEventListener('resize', handleResize);
 
     const handlePointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
       mouseX = (e.clientX - rect.left) / width - 0.5;
       mouseY = (e.clientY - rect.top) / height - 0.5;
