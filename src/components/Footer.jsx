@@ -1,4 +1,4 @@
-import { Compass, GitFork, FileCode } from 'lucide-react';
+import { Compass, LockKeyhole, GitFork, FileCode } from 'lucide-react';
 import { PERSONAL } from '../data/config';
 
 const currentYear = new Date().getFullYear();
@@ -23,6 +23,7 @@ export default function Footer({ onOpenSitemap }) {
             </p>
           </div>
           <div className="footer__links">
+            <a className="footer__link" href="/admin/"><LockKeyhole size={13} /> Admin</a>
             <button
               type="button"
               className="footer__link footer__link--btn"

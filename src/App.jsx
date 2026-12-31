@@ -108,7 +108,7 @@ function App() {
   useEffect(() => {
     const handleGlobalClick = (e) => {
       const el = e.target.closest(
-        'button, a, .btn, .project-link, .tag, .tech-chip, .contact__item, .hero-signature__avatar-disc, .impact-item, .sitemap-link-btn, .dock-item'
+        'button, a, .btn, .project-link, .tag, .tech-chip, .hero-signature__avatar-disc, .impact-item, .sitemap-link-btn, .dock-item'
       );
       if (!el) return;
 

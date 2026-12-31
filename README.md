@@ -67,3 +67,14 @@ The default graphite theme includes an interactive wireframe and silver highligh
 - All interactive elements have `aria-label` and keyboard focus states
 - `prefers-reduced-motion` respected — animations disabled for users who prefer it
 - All images have descriptive `alt` text
+
+## Contact form and owner dashboard
+
+The public form sends enquiries to a separate Neon Function. The portfolio and [owner inbox](https://yashjain.urbackend.in/admin/) are static pages deployed from this repository. Visitors need no account. Replies open a Gmail draft for review. The app does not automatically send email.
+
+The owner signs in with a high-entropy key. Keep it in a password manager. The browser keeps an eight-hour session in the current tab. Signing out revokes that session. The database stores enquiries until the owner deletes them.
+
+- Run `node --test scripts/*.test.mjs` for project discovery and enquiry validation tests.
+- To provision the backend, use a dedicated PostgreSQL database. Set `DATABASE_URL` in a private shell and run `node api/init.mjs` to apply the schema.
+- Deploy `api/inbox.mjs` separately as the Neon Function named `inbox`. Set its secret `ADMIN_KEY_HASH` to the lowercase SHA-256 hex digest of a random 32-byte base64url owner key, hashing the exact key text without a newline. Never put a raw key or database URL in client code, Git or a Vite environment variable.
+- To rotate a lost key, generate a new one and redeploy with its digest. Existing sessions then stop working. If the domain changes, update the permitted origin in the function. If the function URL changes, update `src/utils/inbox.js` and the admin page’s content security policy.

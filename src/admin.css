@@ -1,0 +1,102 @@
+.desk { min-height: 100vh; }
+.desk .mast { border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.desk .home { color: var(--text-secondary); }
+.desk .home:hover { color: var(--text); }
+.desk h1, .desk h2 { font: 650 40px/1.1 var(--display); letter-spacing: -.045em; }
+.desk h2 { font-size: 29px; }
+.gate {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: calc(100svh - 115px);
+  padding: 55px 0;
+  background: radial-gradient(ellipse at center,#ffffff0f,transparent 66%);
+}
+.key-form {
+  width: min(100%,460px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.key-form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#ffffff33 .75px,transparent .95px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(black, transparent 42%);
+  pointer-events: none;
+}
+.key-orbit { width: 98px; height: 98px; margin: 0 auto 26px; border-radius: 50%; display: grid; place-items: center; border: 1px dashed #ffffff32; }
+.key-orbit .stamp { margin: 0; box-shadow: 0 0 0 10px #ffffff08, 0 0 42px #ffffff28; }
+.key-form h1 + p, .empty-state p, .empty-copy { color: var(--text-secondary); font-size: 14px; margin-top: 12px; }
+.key-form label { text-align: left; margin-top: 32px; }
+.key-form label svg { vertical-align: -2px; margin-right: 4px; }
+.key-form button { margin: 18px 0 0; width: 100%; min-height: 48px; }
+.workspace { padding: 48px 0; }
+.desk-head, .counters button, .counters span, .message-row span, .read-head, .sender, .tray, .pages, .back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.desk-head, .counters button, .message-row span, .tray, .pages { justify-content: space-between; }
+.desk .section__label { font-size: 11px; margin-bottom: 6px; color: var(--text-tertiary); }
+.counters { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 26px; }
+.counters button, .mailbox { background: var(--bg-card); border: 1px solid var(--border); box-shadow: inset 0 1px var(--edge); }
+.counters button { padding: 16px 20px; font-weight: 600; font-size: 14px; border-radius: 16px; color: var(--text-secondary); }
+.counters button[aria-pressed=true] { background: var(--metal); color: var(--highlight); }
+.counters button:hover { border-color: var(--border-hover); }
+.counters strong { font: 600 30px var(--display); }
+.desk-feedback { font-size: 13px; line-height: 30px; text-align: right; min-height: 30px; color: var(--text-secondary); }
+.mailbox { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr); min-height: 480px; border-radius: 21px; overflow: hidden; }
+.messages { border-right: 1px solid var(--border); overflow-y: auto; max-height: 75vh; }
+.find { display: block; position: relative; padding: 18px; }
+.find svg { position: absolute; top: 34px; left: 32px; color: var(--text-tertiary); }
+.desk .find input { margin-top: 0; padding-left: 40px; }
+.empty-copy { padding: 24px; text-align: center; }
+.message-row { padding: 18px 21px; text-align: left; color: var(--text-secondary); width: 100%; border-top: 1px solid var(--border); display: grid; gap: 5px; font-size: 14px; }
+.message-row:hover, .message-row[aria-pressed=true] { background: var(--bg-hover); }
+.message-row[aria-pressed=true] { box-shadow: 3px 0 var(--text) inset; }
+.message-row span, .message-row strong, .message-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.message-row strong { color: var(--text); }
+.message-row b { font-weight: 500; }
+.message-row small { padding: 2px 8px; border-radius: 8px; background: var(--border); font-weight: 700; }
+.desk time { color: var(--text-tertiary); font-size: 12px; }
+.pages { border-top: 1px solid var(--border); padding: 16px; font-size: 13px; }
+.pages button, .read-head button { color: var(--text-secondary); padding: 7px; border-radius: 8px; }
+.pages button:hover, .read-head button:hover { background: var(--bg-hover); }
+.empty-state { display: grid; align-content: center; justify-items: center; padding: 28px; text-align: center; background: radial-gradient(ellipse at 50% 42%, #ffffff07, transparent 68%); }
+.reader { padding: clamp(20px,3vw,38px); display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.read-head { margin-bottom: 15px; }
+.back { display: none; font-size: 13px; }
+.topic-name { font-size: 12px; color: var(--text-secondary); font-weight: 700; }
+.remove { margin-left: auto; }
+.sender { font-size: 14px; margin: 21px 0 7px; gap: 14px; }
+.initial { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; background: var(--metal); color: var(--highlight); font: bold 19px var(--display); text-transform: uppercase; flex-shrink: 0; }
+.sender a { display: block; color: var(--text-secondary); }
+.sender a:hover { text-decoration: underline; }
+.letter-body { white-space: pre-wrap; border-top: 1px solid var(--border); color: var(--accent); padding: 25px 0; margin: 21px 0; line-height: 1.75; }
+.tray { margin-top: auto; border-top: 1px solid var(--border); padding-top: 24px; flex-wrap: wrap; gap: 16px; }
+.tray label { font-size: 13px; color: var(--text-secondary); font-weight: 650; }
+.tray select { cursor: pointer; color: var(--text); background: var(--bg); border: 1px solid var(--border); padding: 11px; font: inherit; border-radius: 10px; margin-left: 10px; }
+@media (max-width:860px) {
+  .counters { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .mailbox { grid-template-columns: minmax(0,1fr); min-height: 275px; }
+  .empty-state, .reading .messages { display: none; }
+  .messages { border: none; max-height: none; }
+  .back { display: flex; }
+  .read-head { flex-wrap: wrap; }
+  .workspace { padding-top: 26px; }
+}
+@media (max-width:520px) {
+  .desk .mast { min-height: 65px; }
+  .desk .home { font-size: 12px; }
+  .desk .signature { font-size: 0; gap: 0; }
+  .desk .signature b { display: grid; }
+  .counters button { flex-direction: column; align-items: start; gap: 5px; font-size: 13px; padding: 14px; }
+  .counters strong { font-size: 24px; }
+  .key-form { padding: 30px 20px; }
+  .key-form h1 { font-size: 34px; }
+  .gate { padding: 24px 0; }
+  .tray a { width: 100%; }
+}
