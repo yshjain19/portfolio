@@ -5,7 +5,9 @@ export default function ProjectCard({ project }) {
   return (
     <article className="work-card">
       <a href={live || repo} target="_blank" rel="noreferrer" className="preview" aria-label={`Visit ${name}`}>
-        <img src={thumbnail} alt={`${name} preview`} loading="lazy" width="896" height="560" />
+        {thumbnail ? <img src={thumbnail} alt={`${name} preview`} loading="lazy" width="896" height="560" /> : (
+          <span className="repo-preview"><CodeXml size={36} />{name}</span>
+        )}
       </a>
       <div className="details">
         <h3>{name}</h3>

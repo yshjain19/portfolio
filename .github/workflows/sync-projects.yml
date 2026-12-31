@@ -1,0 +1,56 @@
+name: Sync GitHub projects
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-projects.yml'
+      - 'scripts/**'
+      - 'src/data/config.js'
+
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'yshjain19/portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --paginate --slurp 'users/yshjain19/repos?type=owner&per_page=100&sort=created' > "$RUNNER_TEMP/repos.json"
+      - name: Generate preview cards
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test scripts/*.test.mjs
+          node scripts/sync.mjs "$RUNNER_TEMP/repos.json" ${{ github.event_name == 'push' && '--smoke' || '' }}
+      - name: Check for changes
+        id: diff
+        run: |
+          git add -A -- src/data/github.json public/github
+          if ! git diff --cached --quiet; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            npm run build
+          fi
+      - name: Publish changed previews
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync public project cards and screenshots'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main

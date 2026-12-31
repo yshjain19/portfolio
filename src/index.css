@@ -2889,3 +2889,15 @@ body, main, section, .navbar, .footer, .project-card, .impact-item, .tech-chip, 
 @media (max-width: 650px) {
   .filters { row-gap: 9px; }
 }
+
+.repo-preview {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  aspect-ratio: 1.6;
+  background: var(--bg-subtle);
+  font-weight: 700;
+  text-align: center;
+}
+.work-card { overflow-wrap: anywhere; }

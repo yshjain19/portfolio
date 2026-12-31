@@ -1,3 +1,5 @@
+import discoveredProjects from './github.json' with { type: 'json' };
+
 // ============================================================
 // PERSONAL CONFIGURATION FILE
 // Update this file to change your details, projects, and links
@@ -41,7 +43,7 @@ export const EDUCATION = {
   year: "2028",
 };
 
-export const PROJECTS = [
+export const CURATED = [
   {
     "id": "courier",
     "name": "All Courier Services",
@@ -53,6 +55,7 @@ export const PROJECTS = [
       "PostgreSQL"
     ],
     "live": "https://courierservice.bitbros.in/",
+    "githubId": 1512392614,
     "repo": "https://github.com/yshjain19/Courier-Services",
     "thumbnail": "/courier.webp"
   },
@@ -67,6 +70,7 @@ export const PROJECTS = [
       "EJS"
     ],
     "live": "https://svvv-notes.onrender.com/",
+    "githubId": 1324661714,
     "repo": "https://github.com/yshjain19/SVVV_Notes",
     "thumbnail": "/notes.webp"
   },
@@ -81,6 +85,7 @@ export const PROJECTS = [
       "EJS"
     ],
     "live": "https://sky-solar.onrender.com/",
+    "githubId": 1329843958,
     "repo": "https://github.com/yshjain19/Sky-solar",
     "thumbnail": "/solar.webp"
   },
@@ -95,6 +100,7 @@ export const PROJECTS = [
       "HTML"
     ],
     "live": "https://yshjain19.github.io/University-Finder/",
+    "githubId": 1186879329,
     "repo": "https://github.com/yshjain19/University-Finder",
     "thumbnail": "/university.webp"
   },
@@ -109,6 +115,7 @@ export const PROJECTS = [
       "Cloudinary"
     ],
     "live": "https://prestigestay.onrender.com/listings",
+    "githubId": 1245622679,
     "repo": "https://github.com/yshjain19/Prestige_stay",
     "thumbnail": "/stay.webp"
   },
@@ -135,6 +142,7 @@ export const PROJECTS = [
       "TypeScript",
       "FastAPI"
     ],
+    "githubId": 1367952788,
     "repo": "https://github.com/yshjain19/void-hack",
     "thumbnail": "/cyber.webp"
   },
@@ -149,6 +157,7 @@ export const PROJECTS = [
       "CSS"
     ],
     "live": "https://yshjain19.github.io/Simon-Says-Game/",
+    "githubId": 1172926465,
     "repo": "https://github.com/yshjain19/Simon-Says-Game",
     "thumbnail": "/simon.webp"
   },
@@ -162,6 +171,7 @@ export const PROJECTS = [
       "CSS"
     ],
     "live": "https://yshjain19.github.io/Spotify-clone/",
+    "githubId": 1160137645,
     "repo": "https://github.com/yshjain19/Spotify-clone",
     "thumbnail": "/spotify.webp"
   },
@@ -175,6 +185,7 @@ export const PROJECTS = [
       "CSS"
     ],
     "live": "https://yshjain19.github.io/CSS-Mini-project/",
+    "githubId": 1187872969,
     "repo": "https://github.com/yshjain19/CSS-Mini-project",
     "thumbnail": "/photo.webp"
   },
@@ -188,6 +199,7 @@ export const PROJECTS = [
       "JavaScript",
       "Node.js"
     ],
+    "githubId": 1304568717,
     "repo": "https://github.com/yshjain19/Delta-Student",
     "thumbnail": "/delta.webp"
   },
@@ -202,6 +214,7 @@ export const PROJECTS = [
       "CSS"
     ],
     "live": "https://yashjain.urbackend.in/",
+    "githubId": 1414043087,
     "repo": "https://github.com/yshjain19/portfolio",
     "thumbnail": "/folio.webp"
   },
@@ -216,9 +229,17 @@ export const PROJECTS = [
       "GitHub Actions"
     ],
     "live": "https://github.com/yshjain19",
+    "githubId": 1189451017,
     "repo": "https://github.com/yshjain19/yshjain19",
     "thumbnail": "/profile.webp"
   }
+];
+
+export const FEATURED_COUNT = 6;
+export const PROJECTS = [
+  ...CURATED.slice(0, FEATURED_COUNT),
+  ...discoveredProjects,
+  ...CURATED.slice(FEATURED_COUNT),
 ];
 
 export const IMPACT_METRICS = [

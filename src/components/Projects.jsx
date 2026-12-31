@@ -1,23 +1,23 @@
 import { useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { PROJECTS } from '../data/config';
+import { PROJECTS, FEATURED_COUNT } from '../data/config';
 import ProjectCard from './ProjectCard';
 
 const categories = ['All', ...new Set(PROJECTS.map(p => p.category))];
-const initialCount = 6;
+
 
 export default function Projects() {
   const grid = useRef(null);
   const [selected, setSelected] = useState('All');
   const [expanded, setExpanded] = useState(false);
   const matches = PROJECTS.filter(p => selected === 'All' || p.category === selected);
-  const visible = expanded ? matches : matches.slice(0, initialCount);
+  const visible = expanded ? matches : matches.slice(0, FEATURED_COUNT);
 
   function toggleProjects(event) {
     const button = event.currentTarget;
     setExpanded(!expanded);
     if (!expanded && event.detail === 0) {
-      requestAnimationFrame(() => grid.current?.children[initialCount]?.querySelector('a')?.focus());
+      requestAnimationFrame(() => grid.current?.children[FEATURED_COUNT]?.querySelector('a')?.focus());
     } else if (expanded) {
       requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
     }
@@ -41,7 +41,7 @@ export default function Projects() {
       <div ref={grid} className="work-grid" id="project-grid">
         {visible.map(project => <ProjectCard key={project.id} project={project} />)}
       </div>
-      {matches.length > initialCount && (
+      {matches.length > FEATURED_COUNT && (
         <div className="project-toggle">
           <span role="status">Showing {visible.length} of {matches.length} projects</span>
           <button className="action gold" aria-controls="project-grid" aria-expanded={expanded} onClick={toggleProjects}>
