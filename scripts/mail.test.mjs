@@ -11,7 +11,7 @@ const example = {
 };
 const owner = 'yshjain19@gmail.com';
 
-test('fixed sender and private independent recipients, with stable distinct keys', async () => {
+test('private independent recipients and reply addresses with stable distinct keys', async () => {
   const sends = [];
   async function mock(url, options) {
     assert.equal(url, 'https://api.urbackend.in/api/mail/send');
@@ -25,7 +25,8 @@ test('fixed sender and private independent recipients, with stable distinct keys
   }
   assert.equal(sends[0].to, owner);
   assert.equal(sends[1].to, example.email);
-  assert.equal(sends[1].from, 'Yash Jain <noreply@svvvnotes.bitbros.in>');
+  assert.equal(sends[0].replyTo, example.email);
+  assert.equal(sends[1].replyTo, owner);
   assert.notEqual(sends[0].key, sends[1].key);
   assert.equal(sends[0].key, sends[2].key);
   assert.ok(!sends[1].text.includes(example.message));

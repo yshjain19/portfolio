@@ -17,6 +17,7 @@ test('validate required fields, address, topic and text size on the server', () 
   for (const field of Object.keys(form)) assert.ok(parseEnquiry({ ...form, [field]:'   ' }).error);
   for (const input of [
     { subject:'a\nb' }, { email:'test@example.org?bcc=a@b.com' },
+    { email:'foo..bar@example.com' }, { email:'n@-invalid.com' }, { email:'a.@example.com' },
     { topic:'Other topic' }, { name:'a'.repeat(81) }, { name: ['invalid'] },
     { message:'too short' }, { message:'a'.repeat(4001) }, { message:'text with \0 null byte' },
   ]) assert.ok(parseEnquiry({ ...form,...input }).error);

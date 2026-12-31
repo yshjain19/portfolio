@@ -1,17 +1,17 @@
 import { buildMail } from './mail-templates.mjs';
 
 const owner = 'yshjain19@gmail.com';
-const from = 'Yash Jain <noreply@svvvnotes.bitbros.in>';
 const maxAttempts = 5;
 
 export async function sendMail(job, apiKey, request = fetch) {
   if (!apiKey) return { state: 'failed' };
   const mail = buildMail(job, job.kind);
-  // Only a self-addressed test can opt into a test subject.
-  if (job.email === owner && job.subject === 'Portfolio email test') {
-    mail.subject = '[Test] ' + mail.subject;
-  }
-  const payload = { ...mail, from, to: job.kind === 'owner' ? owner : job.email };
+  // urBackend selects the verified sender for the entire project.
+  const payload = {
+    ...mail,
+    to: job.kind === 'owner' ? owner : job.email,
+    replyTo: job.kind === 'owner' ? job.email : owner,
+  };
   let response;
   try {
     response = await request('https://api.urbackend.in/api/mail/send', {

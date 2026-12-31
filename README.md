@@ -82,7 +82,7 @@ The owner signs in with a high-entropy key. Keep it in a password manager. The b
 
 ### Automatic mail
 
-The database insert trigger queues the owner notification and visitor receipt in the same transaction as the enquiry. Existing enquiries are not emailed on deployment. The inbox function calls urBackend in the background. Set the private Neon Function secret `PORTFOLIO_MAIL_KEY` to the approved urBackend key and keep `ADMIN_KEY_HASH` in place. The sender is configured in `api/mail.mjs`. Never put the key in a Vite variable.
+The database insert trigger queues the owner notification and visitor receipt in the same transaction as the enquiry. Existing enquiries are not emailed on deployment. The inbox function calls urBackend in the background. Set the private Neon Function secret `PORTFOLIO_MAIL_KEY` to the approved urBackend key and keep `ADMIN_KEY_HASH` in place. The shared urBackend project sets the sender address and monthly quota. Each new enquiry uses two sends. The API sets a different Reply-To address on each message. Never put the key in a Vite variable.
 
 The Neon schedule `portfolio-mail` calls `/retry` at minute 17 of each hour. Rejected temporary requests can be attempted up to five times. Accepted means the provider acknowledged the request, not that the recipient opened it. If a response was lost, the inbox shows Unconfirmed to avoid blindly resending an email that may have arrived. Check the provider before resending manually.
 

@@ -93,7 +93,7 @@ export function buildMail(item, kind) {
     href: portfolio,
     secondary: ownerAddress,
     secondaryUrl: `mailto:${ownerAddress}?subject=${ref}`,
-    note: 'This receipt was sent automatically after a message was submitted on my portfolio. If you didn’t send it, you can ignore this email.',
+    note: 'My portfolio and SVVV Notes share a sending address. If you didn’t submit a message on my portfolio, you can ignore this receipt.',
   };
   const text = [
     content.title, content.intro,

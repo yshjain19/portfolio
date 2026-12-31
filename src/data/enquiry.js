@@ -9,7 +9,10 @@ export function parseEnquiry(data) {
   const topic = field('topic');
   const message = field('message');
   if (!name || name.length > 80 || /[\r\n]/.test(name)) return { error: 'Enter your name.' };
-  if (email.length > 254 || !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) {
+  const [local, domain] = email.split('@');
+  if (email.length > 254 || local.length > 64 || local.startsWith('.') || local.endsWith('.') ||
+      email.includes('..') || domain?.split('.').some(part => !part || part.length > 63 || part.startsWith('-') || part.endsWith('-')) ||
+      !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email)) {
     return { error: 'Enter an email address I can reply to.' };
   }
   if (!topics.includes(topic)) return { error: 'Choose a topic.' };
