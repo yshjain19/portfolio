@@ -18,7 +18,9 @@ export default function Hero3DCanvas() {
     }
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let animId;
+    let previousTime;
     let width = 0;
     let height = 0;
     let dpr = window.devicePixelRatio || 1;
@@ -50,18 +52,18 @@ export default function Hero3DCanvas() {
     }
 
     // 3D Orbiting Particle Dust
-    const PARTICLE_COUNT = 36;
+    const PARTICLE_COUNT = 132;
     const particles = [];
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const theta = Math.random() * Math.PI * 2;
       const phiAngle = Math.acos(Math.random() * 2 - 1);
-      const radius = 1.35 + Math.random() * 0.9;
+      const radius = 0.85 + Math.random() * 0.85;
       particles.push({
         x: radius * Math.sin(phiAngle) * Math.cos(theta),
         y: radius * Math.sin(phiAngle) * Math.sin(theta),
         z: radius * Math.cos(phiAngle),
         speed: (Math.random() * 0.006 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
-        size: Math.random() * 1.8 + 1.2,
+        size: Math.random() * 1.5 + 0.55,
       });
     }
 
@@ -71,8 +73,7 @@ export default function Hero3DCanvas() {
     let rotZ = 0;
     let targetRotSpeedX = 0.003;
     let targetRotSpeedY = 0.005;
-    let mouseX = 0;
-    let mouseY = 0;
+
 
     const handleResize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -84,16 +85,17 @@ export default function Hero3DCanvas() {
       ctx.scale(dpr, dpr);
     };
 
+    const resize = new ResizeObserver(handleResize);
+    resize.observe(canvas);
     handleResize();
-    window.addEventListener('resize', handleResize);
 
     const handlePointerMove = (e) => {
       if (e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
-      mouseX = (e.clientX - rect.left) / width - 0.5;
-      mouseY = (e.clientY - rect.top) / height - 0.5;
-      targetRotSpeedY = mouseX * 0.035;
-      targetRotSpeedX = -mouseY * 0.035;
+      const dx = (e.clientX - rect.left) / width - 0.5;
+      const dy = (e.clientY - rect.top) / height - 0.5;
+      targetRotSpeedY = 0.004 + Math.tanh(dx) * 0.012;
+      targetRotSpeedX = 0.002 - Math.tanh(dy) * 0.012;
     };
 
     const handlePointerLeave = () => {
@@ -131,27 +133,29 @@ export default function Hero3DCanvas() {
     const project = (x, y, z, scale, cx, cy) => {
       const cameraDistance = 3.2;
       const pz = z + cameraDistance;
-      const fov = 420;
+      const fov = cameraDistance;
       const factor = (fov / pz) * scale;
       return [cx + x * factor, cy + y * factor, pz];
     };
 
 
-    const render = () => {
+    const render = (time) => {
+      const dt = previousTime ? Math.min(2, (time - previousTime) / (1000 / 60)) : 1;
+      previousTime = time;
 
       // Check current theme
       const isDark = document.documentElement.classList.contains('dark');
 
       // Update rotation
-      rotX += targetRotSpeedX;
-      rotY += targetRotSpeedY;
-      rotZ += 0.001;
+      rotX += targetRotSpeedX * dt;
+      rotY += targetRotSpeedY * dt;
+      rotZ += 0.001 * dt;
 
       ctx.clearRect(0, 0, width, height);
 
       const cx = width / 2;
       const cy = height / 2;
-      const geoScale = Math.min(width, height) * 0.28;
+      const geoScale = Math.min(width, height) * 0.365;
 
       // Project vertices
       const projectedVertices = baseVertices.map(([vx, vy, vz]) => {
@@ -173,10 +177,10 @@ export default function Hero3DCanvas() {
         ctx.lineTo(v2.sx, v2.sy);
 
         if (isDark) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.45})`;
-          ctx.lineWidth = alpha > 0.5 ? 1.4 : 0.85;
+          ctx.strokeStyle = `rgba(229, 232, 239, ${alpha * 0.8})`;
+          ctx.lineWidth = alpha > 0.5 ? 1.05 : 0.75;
         } else {
-          ctx.strokeStyle = `rgba(37, 99, 235, ${alpha * 0.35})`;
+          ctx.strokeStyle = `rgba(56, 57, 63, ${alpha * 0.35})`;
           ctx.lineWidth = alpha > 0.5 ? 1.3 : 0.75;
         }
         ctx.stroke();
@@ -192,8 +196,8 @@ export default function Hero3DCanvas() {
           ctx.beginPath();
           ctx.arc(v.sx, v.sy, radius * 2.2, 0, Math.PI * 2);
           ctx.fillStyle = isDark
-            ? `rgba(99, 102, 241, ${alpha * 0.22})`
-            : `rgba(59, 130, 246, ${alpha * 0.15})`;
+            ? `rgba(236, 237, 241, ${alpha * 0.22})`
+            : `rgba(85, 86, 90, ${alpha * 0.15})`;
           ctx.fill();
         }
 
@@ -201,16 +205,16 @@ export default function Hero3DCanvas() {
         ctx.beginPath();
         ctx.arc(v.sx, v.sy, radius, 0, Math.PI * 2);
         ctx.fillStyle = isDark
-          ? `rgba(224, 242, 254, ${alpha})`
-          : `rgba(30, 58, 138, ${alpha})`;
+          ? `rgba(255, 255, 255, ${alpha})`
+          : `rgba(39, 39, 42, ${alpha})`;
         ctx.fill();
       });
 
       // Update and Draw Orbiting Particles
       particles.forEach((p) => {
         // Orbit around Y axis
-        const cosSpeed = Math.cos(p.speed);
-        const sinSpeed = Math.sin(p.speed);
+        const cosSpeed = Math.cos(p.speed * dt);
+        const sinSpeed = Math.sin(p.speed * dt);
         const px = p.x * cosSpeed - p.z * sinSpeed;
         const pz = p.x * sinSpeed + p.z * cosSpeed;
         p.x = px;
@@ -223,19 +227,24 @@ export default function Hero3DCanvas() {
         ctx.beginPath();
         ctx.arc(sx, sy, p.size * (alpha + 0.3), 0, Math.PI * 2);
         ctx.fillStyle = isDark
-          ? `rgba(52, 211, 153, ${alpha * 0.7})`
-          : `rgba(16, 185, 129, ${alpha * 0.6})`;
+          ? `rgba(240, 241, 247, ${alpha * 0.7})`
+          : `rgba(76, 76, 80, ${alpha * 0.6})`;
         ctx.fill();
       });
 
       animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animId);
+      if (entry.isIntersecting) animId = requestAnimationFrame(render);
+    });
+    visibility.observe(canvas);
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', handleResize);
+      visibility.disconnect();
+      resize.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
     };
@@ -244,7 +253,6 @@ export default function Hero3DCanvas() {
   return (
     <div className="hero-3d-canvas-wrap" aria-hidden="true">
       <canvas ref={canvasRef} className="hero-3d-canvas" />
-      <div className="hero-3d-glow" />
     </div>
   );
 }

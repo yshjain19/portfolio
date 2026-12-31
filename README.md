@@ -19,31 +19,23 @@ npm run build
 npm run preview
 ```
 
-## ✏️ Customising Your Details
+## Automatic project gallery
 
-All personal information, projects, and social links live in a **single file**:
+The first six entries in `CURATED` in `src/data/config.js` are always featured under **All**. **Show More** reveals new projects first, followed by the remaining curated cards.
 
-```
-src/data/config.js
-```
+[Sync GitHub projects](https://github.com/yshjain19/portfolio/actions/workflows/sync-projects.yml) checks public, non-fork repositories owned by `yshjain19` hourly at minute 23 UTC. Use **Run workflow** for an earlier check. Scheduled runs can be delayed.
 
-### Things to update before publishing:
+- Add a description, topics and an HTTPS website to the repository’s **About** section. The workflow also recognises GitHub Pages.
+- The browser captures the website or, if unavailable, the GitHub repository. A text preview appears if neither loads. Failed captures are retried on later runs.
+- The workflow caches successful screenshots until the destination URL changes. It commits changes to `src/data/github.json` and `public/github/` on main, which triggers the portfolio deployment. Pull before editing locally.
+- Automatically added cards disappear from the current gallery when the source repository becomes private or is removed. Earlier public commits retain the old data and images. Curated cards are maintained separately.
+- To feature a discovered project, add its details to `CURATED` with its numeric `githubId` and a permanent thumbnail outside `public/github/`. The workflow skips curated repositories.
 
-| Field | Location | Status |
-|-------|----------|--------|
-| LinkedIn URL | `PERSONAL.linkedin` | ⚠️ Placeholder — update before deploying |
-| Email address | `PERSONAL.email` | ⚠️ Placeholder — update before deploying |
-| Profile photo | `public/avatar.jpg` | Replace with your actual photo |
-| Graduation year | `EDUCATION` (commented out) | Add when ready |
+Run `node --test scripts/discover.test.mjs` to check filtering and ordering.
 
-## 🖼️ Replacing Images
+## Appearance
 
-| Image | File | Notes |
-|-------|------|-------|
-| Profile avatar | `public/avatar.jpg` | Recommend square, ≥ 256×256 px |
-| SVVV Notes thumbnail | `public/svvv-notes.jpg` | Replace with real screenshot |
-| PrestigeStay thumbnail | `public/prestigestay.jpg` | Replace with real screenshot |
-| Kisan Mitra thumbnail | `public/kisanmitra.jpg` | Replace with real screenshot |
+The default graphite theme includes an interactive wireframe and silver highlights. The theme button saves the visitor’s choice under `yj-graphite-theme`. Reduced motion disables the spinning canvas and card tilt.
 
 ## 📦 Deployment
 
@@ -68,39 +60,6 @@ src/data/config.js
    # "deploy": "gh-pages -d dist"
    npm run build && npm run deploy
    ```
-
-## 📁 Project Structure
-
-```
-src/
-  components/
-    Navbar.jsx        — Sticky nav, mobile menu, dark mode toggle
-    Hero.jsx          — Name, avatar, bio, CTA buttons
-    About.jsx         — Longer biography
-    Projects.jsx      — Project grid
-    ProjectCard.jsx   — Individual project card
-    TechStack.jsx     — Skills chips grouped by category
-    GitHubActivity.jsx — GitHub profile link + contribution graph
-    Education.jsx     — Education card
-    Contact.jsx       — Contact links
-    Footer.jsx        — Copyright
-  data/
-    config.js         — ⭐ All personal data in one place
-  index.css           — Global styles, CSS variables, design tokens
-  App.jsx             — Root component + dark mode state
-  main.jsx            — React entry point
-public/
-  avatar.jpg
-  svvv-notes.jpg
-  prestigestay.jpg
-  kisanmitra.jpg
-index.html            — SEO meta, OG tags, dark-mode flash prevention
-```
-
-## 🌙 Dark Mode
-
-The site respects the OS `prefers-color-scheme` setting on first visit.  
-The user's choice is then persisted in `localStorage` under the key `yj-theme`.
 
 ## ♿ Accessibility
 

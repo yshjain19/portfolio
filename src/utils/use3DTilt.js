@@ -38,7 +38,10 @@ export function use3DTilt({
       return;
     }
 
-    let animId;
+    let animId = null;
+    const wake = () => {
+      if (animId === null) animId = requestAnimationFrame(tick);
+    };
     const lerp = (a, b, t) => a + (b - a) * t;
 
     const handlePointerMove = (e) => {
@@ -54,6 +57,7 @@ export function use3DTilt({
 
       const p = physicsRef.current;
       p.isHovered = true;
+      wake();
 
       // Normalized coordinates from -1 to 1
       const normX = (x / rect.width) * 2 - 1;
@@ -77,6 +81,7 @@ export function use3DTilt({
       p.targetRy = 0;
       p.targetS = 1;
       p.targetGo = 0;
+      wake();
     };
 
     const tick = () => {
@@ -96,13 +101,15 @@ export function use3DTilt({
       el.style.setProperty('--glare-opacity', p.go.toFixed(2));
       el.style.setProperty('--perspective', `${perspective}px`);
 
-      animId = requestAnimationFrame(tick);
+      animId = null;
+      if (Math.abs(p.targetRx - p.rx) + Math.abs(p.targetRy - p.ry) +
+          Math.abs(p.targetS - p.s) + Math.abs(p.targetGo - p.go) +
+          Math.abs(p.targetGx - p.gx) + Math.abs(p.targetGy - p.gy) > 0.004) wake();
     };
 
     el.addEventListener('pointermove', handlePointerMove, { passive: true });
     el.addEventListener('pointerleave', handlePointerLeave);
     el.addEventListener('pointercancel', handlePointerLeave);
-    animId = requestAnimationFrame(tick);
 
     return () => {
       el.removeEventListener('pointermove', handlePointerMove);

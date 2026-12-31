@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -35,8 +35,7 @@
     <meta name="ICBM" content="22.7196, 75.8577" />
 
     <!-- Browser Theme Color -->
-    <meta name="theme-color" content="#090a0f" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090a" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="profile" />
@@ -479,9 +478,9 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('yj-theme');
+          var t = localStorage.getItem('yj-graphite-theme');
 
-          if (t === 'dark') document.documentElement.classList.add('dark');
+          if (t === 'light') document.documentElement.classList.remove('dark');
         } catch (e) {}
       })();
     </script>

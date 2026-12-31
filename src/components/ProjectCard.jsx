@@ -1,9 +1,11 @@
+import { use3DTilt } from '../utils/use3DTilt';
 import { ArrowUpRight, CodeXml } from 'lucide-react';
 
 export default function ProjectCard({ project }) {
+  const tilt = use3DTilt({ maxTilt: 4, perspective: 1100, scale: 1.012 });
   const { name, description, tags, live, repo, thumbnail } = project;
   return (
-    <article className="work-card">
+    <article ref={tilt} className="work-card">
       <a href={live || repo} target="_blank" rel="noreferrer" className="preview" aria-label={`Visit ${name}`}>
         {thumbnail ? <img src={thumbnail} alt={`${name} preview`} loading="lazy" width="896" height="560" /> : (
           <span className="repo-preview"><CodeXml size={36} />{name}</span>

@@ -11,18 +11,19 @@ import SiteMapModal from './components/SiteMapModal';
 import { playClickSound } from './utils/sound';
 
 function App() {
-  // Default to light mode; respect stored choice if user toggled it
+  // Use the graphite theme until a visitor explicitly switches.
   const [dark, setDark] = useState(() => {
-    const stored = localStorage.getItem('yj-theme');
-    if (stored) return stored === 'dark';
-    return false;
+    return document.documentElement.classList.contains('dark');
   });
 
   const [sitemapOpen, setSitemapOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('yj-theme', dark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('yj-graphite-theme', dark ? 'dark' : 'light');
+    } catch { /* Browsing with storage disabled. */ }
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#09090a' : '#f5f5f6';
   }, [dark]);
 
   // Smooth circular wipe theme transition animation

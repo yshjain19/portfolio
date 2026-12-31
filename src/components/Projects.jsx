@@ -5,7 +5,6 @@ import ProjectCard from './ProjectCard';
 
 const categories = ['All', ...new Set(PROJECTS.map(p => p.category))];
 
-
 export default function Projects() {
   const grid = useRef(null);
   const [selected, setSelected] = useState('All');
@@ -44,7 +43,7 @@ export default function Projects() {
       {matches.length > FEATURED_COUNT && (
         <div className="project-toggle">
           <span role="status">Showing {visible.length} of {matches.length} projects</span>
-          <button className="action gold" aria-controls="project-grid" aria-expanded={expanded} onClick={toggleProjects}>
+          <button className="action primary" aria-controls="project-grid" aria-expanded={expanded} onClick={toggleProjects}>
             {expanded ? <>Show Less <ChevronUp size={18} /></> : <>Show More <ChevronDown size={18} /></>}
           </button>
         </div>

@@ -1,3 +1,4 @@
+import Hero3DCanvas from './Hero3DCanvas';
 import { ArrowDown, ArrowUpRight, CodeXml, MapPin, Moon, Sun } from 'lucide-react';
 import { PERSONAL } from '../data/config';
 
@@ -15,20 +16,21 @@ export default function Hero({ dark, onToggleTheme }) {
         <button className="mode" onClick={onToggleTheme} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
           {dark ? <Sun size={19}/> : <Moon size={19}/>}
         </button>
-        <a className="action gold" href="#contact">Let's talk <ArrowUpRight size={18}/></a>
+        <a className="action primary" href="#contact">Let's talk <ArrowUpRight size={18}/></a>
       </header>
       <section id="about" className="intro" aria-label="About Yash Jain">
-        <div>
+        <div className="intro-copy">
           <p className="availability">Available for freelance work</p>
           <h1>Hi, I’m <em>Yash Jain.</em></h1>
           <h2>Full-stack developer &amp; backend engineer</h2>
           <p className="bio">I build web apps for students and local businesses, from sharing class notes at SVVV to handling courier enquiries in Indore.</p>
           <div className="actions">
-            <a className="action gold" href="#projects">View projects <ArrowDown size={17}/></a>
+            <a className="action primary" href="#projects">View projects <ArrowDown size={17}/></a>
             <a className="action" href={PERSONAL.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a>
           </div>
         </div>
         <div className="portrait">
+          <Hero3DCanvas />
           <img src={PERSONAL.avatar} alt="Yash Jain" width="300" height="300" />
           <span className="code-stamp"><CodeXml size={31}/></span>
           <span className="place"><MapPin size={16}/> Indore, India</span>
