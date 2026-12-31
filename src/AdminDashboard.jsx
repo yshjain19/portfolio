@@ -11,6 +11,7 @@ import './components/Contact.css';
 import './admin.css';
 
 const sessionName = 'portfolio-inbox-session';
+const mailLabels = { queued:'Queued', sending:'Sending', accepted:'Accepted', uncertain:'Unconfirmed', failed:'Failed' };
 const filters = ['All', ...statuses];
 const icons = [Inbox, CircleDot, MailCheck, CheckCheck];
 const dates = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
@@ -56,7 +57,7 @@ function Message({ item, onAction, saving, back }) {
     <article className="reader" aria-label="Message details">
       <div className="read-head">
         <button type="button" onClick={back} className="back"><ChevronLeft size={17}/> All messages</button>
-        <span className="topic-name">{item.topic}</span>
+        <span className="topic-name">{item.topic} · YJ-{item.id.slice(0,8).toUpperCase()}</span>
         <button type="button" disabled={saving} className="remove" aria-label="Delete enquiry" onClick={() => {
           if (window.confirm('Permanently delete this enquiry from your inbox?')) onAction({ action:'delete', id:item.id });
         }}><Trash2 size={17}/></button>
@@ -68,6 +69,12 @@ function Message({ item, onAction, saving, back }) {
       </div>
       <time dateTime={item.created_at}>{dates.format(new Date(item.created_at))} IST</time>
       <p className="letter-body">{item.message}</p>
+      {item.mail && (
+        <div className="mail-state" title="Accepted means the email service accepted the message. Inbox delivery is not confirmed.">
+          <span><Mail size={14}/> Your notification · {mailLabels[item.mail.owner]}</span>
+          <span>Visitor receipt · {mailLabels[item.mail.visitor]}</span>
+        </div>
+      )}
       <div className="tray">
         <label>Status
           <select value={item.status} disabled={saving} onChange={event => onAction({ action:'update', id:item.id, status:event.target.value })}>

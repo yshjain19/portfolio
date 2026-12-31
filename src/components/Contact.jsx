@@ -31,6 +31,7 @@ function EnquiryForm() {
   const [length, setLength] = useState(0);
   const [state, setState] = useState('ready');
   const [error, setError] = useState('');
+  const [reference, setReference] = useState('');
   const attempt = useRef(null);
   const busy = state === 'sending';
 
@@ -49,6 +50,7 @@ function EnquiryForm() {
     try {
       const result = await inboxRequest({ ...values, action: 'submit', website: fields.website, id: attempt.current.id });
       if (!result.received) throw new Error('Delivery was not confirmed. Please retry.');
+      setReference(result.reference);
       attempt.current = null;
       setState('sent');
     } catch (err) {
@@ -61,7 +63,8 @@ function EnquiryForm() {
     <div className="letter success-note" role="status">
       <span className="stamp"><Check size={29}/></span>
       <h3>Message received.</h3>
-      <p>Thanks for sharing the details. I’ll use the email you provided to get back to you.</p>
+      <p>Thanks for sharing the details. Look for a confirmation in your email. I’ll follow up personally.</p>
+      {reference && <code className="receipt">Reference · {reference}</code>}
       <button className="action" onClick={() => {
         setState('ready');
         setTopic(topics[0]);
@@ -95,7 +98,7 @@ function EnquiryForm() {
       </fieldset>
       {error && <p className="inbox-error" role="alert">{error} <a href={`mailto:${PERSONAL.email}`}>Email me instead</a></p>}
       <div className="send-row">
-        <p><ShieldCheck size={18}/>Sent privately to my inbox. Please leave out passwords and private keys.</p>
+        <p><ShieldCheck size={18}/>You’ll get a confirmation by email. Please leave out passwords and private keys.</p>
         <button className="action primary" type="submit" disabled={busy}>
           {busy ? <>Sending… <LoaderCircle size={17}/></> : <>Send message <Send size={16}/></>}
         </button>

@@ -1,6 +1,8 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
-import { attachDatabasePool } from '@neon/functions';
+import { attachDatabasePool, waitUntil } from '@neon/functions';
+import { parseTriggerDelivery } from '@neon/functions/triggers';
+import { dispatchMail } from './mail.mjs';
 import { parseEnquiry, statuses } from '../src/data/enquiry.js';
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 4, connectionTimeoutMillis: 12000 });
@@ -44,7 +46,9 @@ async function submit(data) {
           (excluded.name,excluded.email,excluded.topic,excluded.subject,excluded.message)
     RETURNING id`, [data.id,item.name,item.email,item.topic,item.subject,item.message]);
   if (!result.rowCount) return fail('Please start a new enquiry.', 409);
-  return json({ received: true }, 201);
+  const id = result.rows[0].id;
+  waitUntil(dispatchMail(pool, id).catch(() => console.error('Inbox mail dispatch failed')));
+  return json({ received: true, reference: 'YJ-' + id.slice(0,8).toUpperCase() }, 201);
 }
 
 async function admin(request, data) {
@@ -74,9 +78,11 @@ async function admin(request, data) {
     const q = typeof data.search === 'string' ? data.search.trim().slice(0,120) : '';
     const offset = Number.isSafeInteger(data.offset) && data.offset > 0 ? data.offset : 0;
     const items = await pool.query(`
-      SELECT id,name,email,topic,subject,message,status,created_at FROM inbox.enquiries
+      SELECT id,name,email,topic,subject,message,status,created_at,
+        (SELECT json_object_agg(kind,state) FROM inbox.mail_queue WHERE enquiry_id=e.id) AS mail
+      FROM inbox.enquiries e
       WHERE ($1='' OR status=$1) AND
-        strpos(lower(concat_ws(' ', name,email,topic,subject,message)),lower($2))>0
+        strpos(lower(concat_ws(' ', name,email,topic,subject,message,'YJ-' || left(id::text,8),id::text)),lower($2))>0
       ORDER BY created_at DESC, id DESC LIMIT 21 OFFSET $3`, [filter,q,offset]);
     const totals = await pool.query('SELECT status, count(*)::int AS n FROM inbox.enquiries GROUP BY status');
     return json({ items: items.rows.slice(0,20), more: items.rows.length > 20,
@@ -95,6 +101,14 @@ async function admin(request, data) {
 }
 
 async function handle(request) {
+  if (new URL(request.url).pathname === '/retry' && request.method === 'POST') {
+    const event = await parseTriggerDelivery(request);
+    if (!event.ok || event.invocation.type !== 'schedule' || event.invocation.trigger.name !== 'portfolio-mail') {
+      return fail('Forbidden.', 403);
+    }
+    await dispatchMail(pool);
+    return json({ ok: true });
+  }
   if (request.headers.get('origin') !== origin) return fail('Forbidden.', 403);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method !== 'POST') return fail('Method not allowed.', 405);

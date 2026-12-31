@@ -25,3 +25,31 @@ CREATE TABLE IF NOT EXISTS inbox.limits (
   expires_at TIMESTAMPTZ NOT NULL
 );
 REVOKE ALL ON ALL TABLES IN SCHEMA inbox FROM PUBLIC;
+
+-- Insert-only trigger keeps a form submission and its two jobs in the same
+-- transaction. A retry of the same submission updates the enquiry, never inserts.
+CREATE TABLE IF NOT EXISTS inbox.mail_queue (
+  enquiry_id UUID NOT NULL REFERENCES inbox.enquiries(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('owner','visitor')),
+  state TEXT NOT NULL DEFAULT 'queued'
+    CHECK (state IN ('queued','sending','accepted','failed','uncertain')),
+  attempts INTEGER NOT NULL DEFAULT 0,
+  next_attempt TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_attempt TIMESTAMPTZ,
+  accepted_at TIMESTAMPTZ,
+  provider_id TEXT,
+  PRIMARY KEY (enquiry_id,kind)
+);
+REVOKE ALL ON inbox.mail_queue FROM PUBLIC;
+CREATE INDEX IF NOT EXISTS mail_due ON inbox.mail_queue(next_attempt) WHERE state='queued';
+
+CREATE OR REPLACE FUNCTION inbox.queue_enquiry_mail() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO inbox.mail_queue(enquiry_id,kind) VALUES (NEW.id,'owner'),(NEW.id,'visitor');
+  RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER notify_enquiry AFTER INSERT ON inbox.enquiries
+  FOR EACH ROW EXECUTE FUNCTION inbox.queue_enquiry_mail();

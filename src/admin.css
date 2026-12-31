@@ -100,3 +100,5 @@
   .gate { padding: 24px 0; }
   .tray a { width: 100%; }
 }
+.mail-state, .mail-state span { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.mail-state { font-size: 12px; color: var(--text-secondary); gap: 8px 20px; margin-bottom: 18px; }

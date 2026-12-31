@@ -70,7 +70,7 @@ The default graphite theme includes an interactive wireframe and silver highligh
 
 ## Contact form and owner dashboard
 
-The public form sends enquiries to a separate Neon Function. The portfolio and [owner inbox](https://yashjain.urbackend.in/admin/) are static pages deployed from this repository. Visitors need no account. Replies open a Gmail draft for review. The app does not automatically send email.
+The public form sends enquiries to a separate Neon Function. The portfolio and [owner inbox](https://yashjain.urbackend.in/admin/) are static pages deployed from this repository. Visitors need no account. Each new enquiry queues a private notification for the owner and a separate confirmation for the visitor. Personal replies open a Gmail draft for review.
 
 The owner signs in with a high-entropy key. Keep it in a password manager. The browser keeps an eight-hour session in the current tab. Signing out revokes that session. The database stores enquiries until the owner deletes them.
 
@@ -78,3 +78,12 @@ The owner signs in with a high-entropy key. Keep it in a password manager. The b
 - To provision the backend, use a dedicated PostgreSQL database. Set `DATABASE_URL` in a private shell and run `node api/init.mjs` to apply the schema.
 - Deploy `api/inbox.mjs` separately as the Neon Function named `inbox`. Set its secret `ADMIN_KEY_HASH` to the lowercase SHA-256 hex digest of a random 32-byte base64url owner key, hashing the exact key text without a newline. Never put a raw key or database URL in client code, Git or a Vite environment variable.
 - To rotate a lost key, generate a new one and redeploy with its digest. Existing sessions then stop working. If the domain changes, update the permitted origin in the function. If the function URL changes, update `src/utils/inbox.js` and the admin page’s content security policy.
+
+
+### Automatic mail
+
+The database insert trigger queues the owner notification and visitor receipt in the same transaction as the enquiry. Existing enquiries are not emailed on deployment. The inbox function calls urBackend in the background. Set the private Neon Function secret `PORTFOLIO_MAIL_KEY` to the approved urBackend key and keep `ADMIN_KEY_HASH` in place. The sender is configured in `api/mail.mjs`. Never put the key in a Vite variable.
+
+The Neon schedule `portfolio-mail` calls `/retry` at minute 17 of each hour. Rejected temporary requests can be attempted up to five times. Accepted means the provider acknowledged the request, not that the recipient opened it. If a response was lost, the inbox shows Unconfirmed to avoid blindly resending an email that may have arrived. Check the provider before resending manually.
+
+Use the reference from the email to search the dashboard. Deleting an enquiry removes its queued jobs and status history. It cannot recall messages already in transit.
