@@ -1,4 +1,4 @@
-# Robots.txt for Yash Jain Portfolio (https://urbackend.in)
+# Robots.txt for Yash Jain Portfolio (https://yashjain.urbackend.in)
 User-agent: *
 Allow: /
 
@@ -41,5 +41,10 @@ User-agent: cohere-ai
 Allow: /
 
 # Sitemap
-Sitemap: https://urbackend.in/sitemap.xml
+Sitemap: https://yashjain.urbackend.in/sitemap.xml
 
+
+## More projects
+- [All Courier Services](https://courierservice.bitbros.in/): Customers check delivery by PIN code and request a callback. The Indore counter manages enquiries in one inbox. (GitHub: https://github.com/yshjain19/Courier-Services)
+- [Sky Solar](https://sky-solar.onrender.com/): Homeowners estimate rooftop solar savings and book a consultation. The team can track each lead through installation enquiries. (GitHub: https://github.com/yshjain19/Sky-solar)
+- [University Finder](https://yshjain19.github.io/University-Finder/): Search by country to find universities and see how many institutions match, all in the browser. (GitHub: https://github.com/yshjain19/University-Finder)

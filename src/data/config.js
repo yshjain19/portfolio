@@ -21,16 +21,16 @@ export const PERSONAL = {
 
   // ── Bio paragraphs shown in Hero ────────────────────────────
   heroBio: [
-    "I'm a 19.9 year old full stack developer from India. I enjoy programming, building products, and exploring technology.",
+    "I'm a full stack developer from India. I enjoy programming, building products, and exploring technology.",
     "I build things with JavaScript, Node.js, Express.js, MongoDB, React, HTML, CSS, Bootstrap, and REST APIs, along with other tools and technologies. I also occasionally write blogs.",
-    "I'm currently building full stack projects like SVVV Notes and PrestigeStay, exploring AI and developer tooling, and improving my problem-solving skills through DSA. I like building things that are fast, accessible, and well crafted.",
+    "I'm currently building full stack projects like SVVV Notes and All Courier Services, exploring AI and developer tooling, and improving my problem-solving skills through DSA. I like building things that are fast, accessible, and well crafted.",
   ],
 
   // ── Longer About section ────────────────────────────────────
   about: [
-    "I'm a 19.9 year old full stack developer from India. I enjoy programming, building products, and exploring technology.",
+    "I'm a full stack developer from India. I enjoy programming, building products, and exploring technology.",
     "I build things with JavaScript, Node.js, Express.js, MongoDB, React, HTML, CSS, Bootstrap, and REST APIs, along with other tools and technologies. I also occasionally write blogs.",
-    "I'm currently building full stack projects like SVVV Notes and PrestigeStay, exploring AI and developer tooling, and improving my problem-solving skills through DSA. I like building things that are fast, accessible, and well crafted.",
+    "I'm currently building full stack projects like SVVV Notes and All Courier Services, exploring AI and developer tooling, and improving my problem-solving skills through DSA. I like building things that are fast, accessible, and well crafted.",
   ],
 };
 
@@ -56,9 +56,9 @@ export const IMPACT_METRICS = [
     tag: "REGISTERED STUDENTS",
   },
   {
-    value: "3",
-    label: "FULL-STACK APPS",
-    tag: "LIVE ON RENDER",
+    value: "6",
+    label: "LIVE PROJECTS",
+    tag: "WEB APPLICATIONS",
   },
 ];
 
@@ -71,89 +71,88 @@ export const EDUCATION = {
 
 export const PROJECTS = [
   {
-    id: "svvv-notes",
-    name: "SVVV Notes",
-    badge: "9.7K+ Downloads · 1.3K+ Users",
-    description:
-      "SVVV Notes is a high-traffic student resource platform built to centralize academic materials for SVVV Computer Science Engineering students. In active production, it has served thousands of downloads and streamlined exam preparation across semesters.",
-    metrics: [
-      { label: "Total Downloads", value: "9,775+", sublabel: "8,309 unique" },
-      { label: "Unique Sessions", value: "1,398+", sublabel: "1,328 unique IPs" },
-      { label: "Academic Notes", value: "211+", sublabel: "curated materials" },
-      { label: "Registered Users", value: "45+", sublabel: "+4 in last 7 days" },
-    ],
-    features: [
-      "Academic notes discovery and browsing",
-      "Searchable study materials",
-      "PDF and image-based notes uploads",
-      "Student-focused resource organisation",
-      "Admin workflow for reviewing submissions",
-    ],
-    tags: [
-      "JavaScript",
+    "id": "courier",
+    "name": "All Courier Services",
+    "category": "Business",
+    "description": "Customers check delivery by PIN code and request a callback. The Indore counter manages enquiries in one inbox.",
+    "tags": [
       "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "EJS",
-      "Bootstrap",
-      "Passport.js",
-      "Cloudinary",
-      "Render",
+      "Express",
+      "PostgreSQL"
     ],
-    live: "https://svvv-notes.onrender.com/",
-    repo: "https://github.com/yshjain19/SVVV_Notes",
-    thumbnail: "/svvv-notes.jpg",
-    thumbnailAlt: "SVVV Notes — Student academic study resource platform developed by Yash Jain",
-    accent: "#3b82f6",
+    "live": "https://courierservice.bitbros.in/",
+    "repo": "https://github.com/yshjain19/Courier-Services",
+    "thumbnail": "/courier.webp"
   },
   {
-    id: "prestigestay",
-    name: "PrestigeStay",
-    description:
-      "PrestigeStay is a full-stack accommodation-listing web application inspired by vacation rental platforms. It focuses on browsing properties and managing listings through a server-rendered web experience.",
-    features: [
-      "Browse accommodation listings",
-      "View individual property details",
-      "User authentication",
-      "Create, edit, and delete listings",
-      "Reviews and ratings",
-      "Image uploads and cloud storage",
-    ],
-    tags: [
-      "JavaScript",
+    "id": "notes",
+    "name": "SVVV Notes",
+    "category": "Education",
+    "description": "Students share PDFs, request missing notes and message classmates about coursework across semesters.",
+    "tags": [
       "Node.js",
-      "Express.js",
       "MongoDB",
-      "Mongoose",
-      "EJS",
-      "Bootstrap",
-      "Passport.js",
-      "Cloudinary",
+      "EJS"
     ],
-    live: "https://prestigestay.onrender.com/",
-    repo: "https://github.com/yshjain19/Airbnb",
-    thumbnail: "/prestigestay.jpg",
-    thumbnailAlt: "PrestigeStay — Full-stack vacation accommodation rental platform by Yash Jain",
-    accent: "#f59e0b",
+    "live": "https://svvv-notes.onrender.com/",
+    "repo": "https://github.com/yshjain19/SVVV_Notes",
+    "thumbnail": "/notes.webp"
   },
   {
-    id: "kisanmitra-ai",
-    name: "Kisan Mitra AI",
-    description:
-      "Kisan Mitra AI is an agricultural advisory and market-linkage project focused on helping farmers access useful agricultural information and market-price insights.",
-    features: [
-      "Agricultural advisory chat interface",
-      "Market price information display",
-      "Farmer-focused UX and information access",
+    "id": "solar",
+    "name": "Sky Solar",
+    "category": "Business",
+    "description": "Homeowners estimate rooftop solar savings and book a consultation. The team can track each lead through installation enquiries.",
+    "tags": [
+      "Express",
+      "MongoDB",
+      "EJS"
     ],
-    tags: ["JavaScript", "Node.js", "Express.js", "AI Integration"],
-    live: "https://kisanmitraai-d626.onrender.com/",
-    repo: "https://github.com/yshjain19/kisanmitra-ai",
-    thumbnail: "/kisanmitra.jpg",
-    thumbnailAlt: "Kisan Mitra AI — Agricultural advisory application built by Yash Jain",
-    accent: "#22c55e",
+    "live": "https://sky-solar.onrender.com/",
+    "repo": "https://github.com/yshjain19/Sky-solar",
+    "thumbnail": "/solar.webp"
   },
+  {
+    "id": "university",
+    "name": "University Finder",
+    "category": "Education",
+    "description": "Search by country to find universities and see how many institutions match, all in the browser.",
+    "tags": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ],
+    "live": "https://yshjain19.github.io/University-Finder/",
+    "repo": "https://github.com/yshjain19/University-Finder",
+    "thumbnail": "/university.webp"
+  },
+  {
+    "id": "stay",
+    "name": "PrestigeStay",
+    "category": "Business",
+    "description": "Guests browse holiday homes and leave reviews. Hosts can publish listings, upload photos and edit property details.",
+    "tags": [
+      "Express",
+      "MongoDB",
+      "Cloudinary"
+    ],
+    "live": "https://prestigestay.onrender.com/listings",
+    "repo": "https://github.com/yshjain19/Prestige_stay",
+    "thumbnail": "/stay.webp"
+  },
+  {
+    "id": "kisan",
+    "name": "Kisan Mitra AI",
+    "category": "Agriculture",
+    "description": "Farmers can ask questions about crops, check the weather and compare market prices in one place.",
+    "tags": [
+      "Node.js",
+      "JavaScript",
+      "AI"
+    ],
+    "live": "https://kisanmitraai-d626.onrender.com/",
+    "thumbnail": "/kisan.webp"
+  }
 ];
 
 export const TECH_STACK = {

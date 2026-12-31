@@ -130,7 +130,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
                   onClick={() => handleSectionJump('#projects')}
                 >
                   <span className="sitemap-hash">#projects</span>
-                  <span className="sitemap-name">Featured Full-Stack Projects</span>
+                  <span className="sitemap-name">Featured Projects</span>
                   <ArrowRight size={13} className="sitemap-arrow" />
                 </button>
               </li>
@@ -206,7 +206,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
                       <ExternalLink size={12} />
                       Live Site
                     </a>
-                    <a
+                    {proj.repo && (<a
                       href={proj.repo}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -214,7 +214,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
                     >
                       <GitFork size={12} />
                       Code
-                    </a>
+                    </a>)}
                   </div>
                 </div>
               ))}
@@ -384,7 +384,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
         {/* Footer */}
         <div className="sitemap-modal__footer">
           <span className="sitemap-footer-note">
-            Canonical URL: <code>https://yashjain.urbackend.in/</code> · Updated: 2026-10-13
+            Canonical URL: <code>https://yashjain.urbackend.in/</code>
           </span>
           <button className="btn btn--primary" onClick={onClose}>
             Close Site Map

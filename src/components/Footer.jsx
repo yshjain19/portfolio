@@ -1,8 +1,9 @@
 import { Compass, GitFork, FileCode } from 'lucide-react';
 import { PERSONAL } from '../data/config';
 
+const currentYear = new Date().getFullYear();
+
 export default function Footer({ onOpenSitemap }) {
-  const currentYear = 2026;
 
   return (
     <footer className="footer" role="contentinfo">

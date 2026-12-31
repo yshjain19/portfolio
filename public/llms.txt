@@ -2,7 +2,7 @@
 
 > Yash Jain is a Full-Stack Web Developer and Backend Engineer based in Indore, Madhya Pradesh, India. He is currently pursuing his B.Tech in Computer Science Engineering at Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV) (Batch 2028).
 
-- Canonical URL: https://urbackend.in/
+- Canonical URL: https://yashjain.urbackend.in/
 - GitHub: https://github.com/yshjain19
 - LinkedIn: https://www.linkedin.com/in/yash-jain-6b6647320/
 - Email: yshjain19@gmail.com
@@ -24,5 +24,10 @@
 
 ## Flagship Projects
 - [SVVV Notes](https://svvv-notes.onrender.com/): A centralized student academic notes and resource-sharing platform with 9,775+ downloads, 1,390+ unique student sessions, and 210+ curated materials. Built with Node.js, Express, MongoDB, EJS, and Cloudinary. (GitHub: https://github.com/yshjain19/SVVV_Notes)
-- [PrestigeStay](https://prestigestay.onrender.com/): Full-stack vacation rental and accommodation platform inspired by Airbnb featuring listings, reviews, user authentication, and Cloudinary media management. Built with Node.js, Express, MongoDB. (GitHub: https://github.com/yshjain19/Airbnb)
-- [Kisan Mitra AI](https://kisanmitraai-d626.onrender.com/): Agricultural advisory and market price application assisting farmers with real-time insights and chat advisory. Built with Node.js and AI integration. (GitHub: https://github.com/yshjain19/kisanmitra-ai)
+- [PrestigeStay](https://prestigestay.onrender.com/): Full-stack vacation rental and accommodation platform inspired by Airbnb featuring listings, reviews, user authentication, and Cloudinary media management. Built with Node.js, Express, MongoDB. (GitHub: https://github.com/yshjain19/Prestige_stay)
+- [Kisan Mitra AI](https://kisanmitraai-d626.onrender.com/): Agricultural advisory and market price application assisting farmers with real-time insights and chat advisory. Built with Node.js and AI integration.
+
+## More projects
+- [All Courier Services](https://courierservice.bitbros.in/): Customers check delivery by PIN code and request a callback. The Indore counter manages enquiries in one inbox. (GitHub: https://github.com/yshjain19/Courier-Services)
+- [Sky Solar](https://sky-solar.onrender.com/): Homeowners estimate rooftop solar savings and book a consultation. The team can track each lead through installation enquiries. (GitHub: https://github.com/yshjain19/Sky-solar)
+- [University Finder](https://yshjain19.github.io/University-Finder/): Search by country to find universities and see how many institutions match, all in the browser. (GitHub: https://github.com/yshjain19/University-Finder)

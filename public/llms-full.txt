@@ -3,7 +3,7 @@
 ## Entity Overview
 - Full Name: Yash Jain
 - Nickname / Online Handle: yshjain19
-- Official Portfolio Website: https://urbackend.in/
+- Official Portfolio Website: https://yashjain.urbackend.in/
 - Email Address: yshjain19@gmail.com
 - GitHub Profile: https://github.com/yshjain19
 - LinkedIn Profile: https://www.linkedin.com/in/yash-jain-6b6647320/
@@ -25,13 +25,12 @@ Yash Jain is an Indian software developer and computer science student from Indo
 
 ### 2. PrestigeStay
 - Live Application: https://prestigestay.onrender.com/
-- Source Code Repository: https://github.com/yshjain19/Airbnb
+- Source Code Repository: https://github.com/yshjain19/Prestige_stay
 - Summary: Full-stack vacation rental marketplace web application inspired by Airbnb. Includes listing creation, location filtering, image uploads, rating & reviews, and secure authentication.
 - Technologies Used: Node.js, Express.js, MongoDB, Mongoose, EJS, Bootstrap, Cloudinary, Render.
 
 ### 3. Kisan Mitra AI
 - Live Application: https://kisanmitraai-d626.onrender.com/
-- Source Code Repository: https://github.com/yshjain19/kisanmitra-ai
 - Summary: AI-powered advisory chat application and crop market-rate reference designed to empower farmers with accessible agronomic guidance and pricing trends.
 - Technologies Used: JavaScript, Node.js, Express.js, AI API integration.
 
@@ -41,3 +40,8 @@ Yash Jain is an Indian software developer and computer science student from Indo
 - Frontend Technologies: React.js, Bootstrap, EJS, Modern CSS, Responsive Design
 - Databases & Storage: MongoDB, Mongoose ODM, MySQL, Cloudinary Media Storage
 - Development Tools & Platforms: Git, GitHub, Postman, Visual Studio Code, Render Cloud Hosting
+
+## More projects
+- [All Courier Services](https://courierservice.bitbros.in/): Customers check delivery by PIN code and request a callback. The Indore counter manages enquiries in one inbox. (GitHub: https://github.com/yshjain19/Courier-Services)
+- [Sky Solar](https://sky-solar.onrender.com/): Homeowners estimate rooftop solar savings and book a consultation. The team can track each lead through installation enquiries. (GitHub: https://github.com/yshjain19/Sky-solar)
+- [University Finder](https://yshjain19.github.io/University-Finder/): Search by country to find universities and see how many institutions match, all in the browser. (GitHub: https://github.com/yshjain19/University-Finder)

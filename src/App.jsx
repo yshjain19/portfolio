@@ -8,15 +8,14 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SiteMapModal from './components/SiteMapModal';
-import FloatingDock from './components/FloatingDock';
 import { playClickSound } from './utils/sound';
 
 function App() {
-  // Default to dark mode; respect stored choice if user toggled it
+  // Default to light mode; respect stored choice if user toggled it
   const [dark, setDark] = useState(() => {
     const stored = localStorage.getItem('yj-theme');
     if (stored) return stored === 'dark';
-    return true; // default: dark
+    return false;
   });
 
   const [sitemapOpen, setSitemapOpen] = useState(false);
@@ -149,9 +148,9 @@ function App() {
   return (
     <>
       <main id="main-content">
-        <Hero />
-        <Impact />
+        <Hero dark={dark} onToggleTheme={handleToggleTheme} />
         <Projects />
+        <Impact />
         <TechStack />
         <GitHubActivity />
         <Education />
@@ -159,12 +158,6 @@ function App() {
       </main>
       <Footer onOpenSitemap={() => setSitemapOpen(true)} />
 
-      {/* Floating Bottom Navigation & Social Dock */}
-      <FloatingDock
-        dark={dark}
-        onToggleTheme={handleToggleTheme}
-        onOpenSitemap={() => setSitemapOpen(true)}
-      />
 
       {/* Interactive Site Map Modal */}
       <SiteMapModal isOpen={sitemapOpen} onClose={() => setSitemapOpen(false)} />
