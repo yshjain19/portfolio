@@ -185,9 +185,9 @@ export default function SiteMapModal({ isOpen, onClose }) {
           <div className="sitemap-card">
             <div className="sitemap-card__header">
               <Sparkles size={17} className="sitemap-card__icon" />
-              <h3>Live Applications</h3>
+              <h3>Projects</h3>
             </div>
-            <p className="sitemap-card__desc">Production web systems deployed on Render.</p>
+            <p className="sitemap-card__desc">Live projects and GitHub repositories.</p>
             <div className="sitemap-projects-grid">
               {PROJECTS.map((proj) => (
                 <div key={proj.id} className="sitemap-proj-item">
@@ -197,7 +197,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
                   </div>
                   <p className="sitemap-proj-desc">{proj.description}</p>
                   <div className="sitemap-proj-links">
-                    <a
+                    {proj.live && (<a
                       href={proj.live}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -205,7 +205,7 @@ export default function SiteMapModal({ isOpen, onClose }) {
                     >
                       <ExternalLink size={12} />
                       Live Site
-                    </a>
+                    </a>)}
                     {proj.repo && (<a
                       href={proj.repo}
                       target="_blank"

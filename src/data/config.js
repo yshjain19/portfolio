@@ -34,34 +34,6 @@ export const PERSONAL = {
   ],
 };
 
-export const IMPACT_METRICS = [
-  {
-    value: "9.7k+",
-    label: "PDF DOWNLOADS",
-    tag: "@SVVV_NOTES",
-  },
-  {
-    value: "1.3k+",
-    label: "UNIQUE SESSIONS",
-    tag: "STUDENT USERS",
-  },
-  {
-    value: "210+",
-    label: "CURATED NOTES",
-    tag: "STUDY MATERIALS",
-  },
-  {
-    value: "45+",
-    label: "ACTIVE USERS",
-    tag: "REGISTERED STUDENTS",
-  },
-  {
-    value: "6",
-    label: "LIVE PROJECTS",
-    tag: "WEB APPLICATIONS",
-  },
-];
-
 export const EDUCATION = {
   degree: "B.Tech — Computer Science Engineering",
   institution: "Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV)",
@@ -152,7 +124,129 @@ export const PROJECTS = [
     ],
     "live": "https://kisanmitraai-d626.onrender.com/",
     "thumbnail": "/kisan.webp"
+  },
+  {
+    "id": "cyber",
+    "name": "CyberTrace",
+    "category": "Business",
+    "description": "Investigators can map connections between people and transactions, track evidence history and export case reports.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "FastAPI"
+    ],
+    "repo": "https://github.com/yshjain19/void-hack",
+    "thumbnail": "/cyber.webp"
+  },
+  {
+    "id": "simon",
+    "name": "Simon Says",
+    "category": "Frontend",
+    "description": "Watch the coloured tiles light up, then repeat the sequence. Each round adds another step to remember.",
+    "tags": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "live": "https://yshjain19.github.io/Simon-Says-Game/",
+    "repo": "https://github.com/yshjain19/Simon-Says-Game",
+    "thumbnail": "/simon.webp"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify UI Clone",
+    "category": "Frontend",
+    "description": "A static music player interface with a library sidebar, playlist cards and playback controls built in HTML and CSS.",
+    "tags": [
+      "HTML",
+      "CSS"
+    ],
+    "live": "https://yshjain19.github.io/Spotify-clone/",
+    "repo": "https://github.com/yshjain19/Spotify-clone",
+    "thumbnail": "/spotify.webp"
+  },
+  {
+    "id": "photo",
+    "name": "Photography Sidebar",
+    "category": "Frontend",
+    "description": "A photography page with a slide-out navigation menu. A hidden checkbox opens and closes the sidebar without JavaScript.",
+    "tags": [
+      "HTML",
+      "CSS"
+    ],
+    "live": "https://yshjain19.github.io/CSS-Mini-project/",
+    "repo": "https://github.com/yshjain19/CSS-Mini-project",
+    "thumbnail": "/photo.webp"
+  },
+  {
+    "id": "delta",
+    "name": "Delta Student",
+    "category": "Education",
+    "description": "My web development learning roadmap, from HTML and CSS through JavaScript, Node.js and hands-on coursework.",
+    "tags": [
+      "HTML",
+      "JavaScript",
+      "Node.js"
+    ],
+    "repo": "https://github.com/yshjain19/Delta-Student",
+    "thumbnail": "/delta.webp"
+  },
+  {
+    "id": "folio",
+    "name": "Developer Portfolio",
+    "category": "Personal",
+    "description": "The site you’re browsing, built with React and Vite. It includes a filterable project gallery and light and dark themes.",
+    "tags": [
+      "React",
+      "Vite",
+      "CSS"
+    ],
+    "live": "https://yashjain.urbackend.in/",
+    "repo": "https://github.com/yshjain19/portfolio",
+    "thumbnail": "/folio.webp"
+  },
+  {
+    "id": "profile",
+    "name": "GitHub Profile",
+    "category": "Personal",
+    "description": "My GitHub profile README introduces my work and uses a scheduled workflow to refresh public activity stats.",
+    "tags": [
+      "Markdown",
+      "JavaScript",
+      "GitHub Actions"
+    ],
+    "live": "https://github.com/yshjain19",
+    "repo": "https://github.com/yshjain19/yshjain19",
+    "thumbnail": "/profile.webp"
   }
+];
+
+export const IMPACT_METRICS = [
+  {
+    value: "9.7k+",
+    label: "PDF DOWNLOADS",
+    tag: "@SVVV_NOTES",
+  },
+  {
+    value: "1.3k+",
+    label: "UNIQUE SESSIONS",
+    tag: "STUDENT USERS",
+  },
+  {
+    value: "210+",
+    label: "CURATED NOTES",
+    tag: "STUDY MATERIALS",
+  },
+  {
+    value: "45+",
+    label: "ACTIVE USERS",
+    tag: "REGISTERED STUDENTS",
+  },
+  {
+    value: String(PROJECTS.length),
+    label: "PROJECTS",
+    tag: "IN PORTFOLIO",
+  },
 ];
 
 export const TECH_STACK = {

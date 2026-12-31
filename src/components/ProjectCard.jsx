@@ -4,16 +4,16 @@ export default function ProjectCard({ project }) {
   const { name, description, tags, live, repo, thumbnail } = project;
   return (
     <article className="work-card">
-      <a href={live} target="_blank" rel="noreferrer" className="preview" aria-label={`Visit ${name}`}>
-        <img src={thumbnail} alt={`${name} website preview`} loading="lazy" width="896" height="560" />
+      <a href={live || repo} target="_blank" rel="noreferrer" className="preview" aria-label={`Visit ${name}`}>
+        <img src={thumbnail} alt={`${name} preview`} loading="lazy" width="896" height="560" />
       </a>
       <div className="details">
         <h3>{name}</h3>
         <p>{description}</p>
         <ul>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <div className="destinations">
-          <a href={live} target="_blank" rel="noreferrer" aria-label={`View ${name} live`}>View project <ArrowUpRight size={17}/></a>
-          {repo && <a href={repo} target="_blank" rel="noreferrer" aria-label={`${name} source on GitHub`}><CodeXml size={16}/> Source</a>}
+          <a href={live || repo} target="_blank" rel="noreferrer" aria-label={`View ${name} ${live ? "live" : "on GitHub"}`}>{live ? "View project" : "View on GitHub"} <ArrowUpRight size={17}/></a>
+          {live && repo && <a href={repo} target="_blank" rel="noreferrer" aria-label={`${name} source on GitHub`}><CodeXml size={16}/> Source</a>}
         </div>
       </div>
     </article>

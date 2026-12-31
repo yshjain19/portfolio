@@ -2873,3 +2873,19 @@ body, main, section, .navbar, .footer, .project-card, .impact-item, .tech-chip, 
 @media (min-width:1050px) {
   .techstack__grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
 }
+
+.project-toggle {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.project-toggle button {
+  min-width: 158px;
+  scroll-margin-block: 28px;
+}
+@media (max-width: 650px) {
+  .filters { row-gap: 9px; }
+}
